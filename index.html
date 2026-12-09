@@ -1,1305 +1,1519 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080808">
+    <meta name="description" content="unmoshe — espaço pessoal de Moshé, projetos, comunidades, interesses e ebooks.">
     <title>unmoshe</title>
 
     <link rel="icon" type="image/x-icon" href="favicon.ico">
-
-    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Oswald:wght@400;500;700&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
     <style>
-        /* ==========================================================================
-           #BASE - Variáveis, Reset e Corpo
-           ========================================================================== */
         :root {
-            --bg-pure: #101010;
-            --bg-section: #151515;
-            --bg-card: #1c1c1c;
-            --text-pure: #ffffff;
-            --text-muted: #888888;
-            --accent-color: #d0d0d0;
-            --accent-highlight: #e0e0e0;
-            --font-heading: 'Oswald', sans-serif;
-            --font-body: 'Merriweather', serif;
+            color-scheme: dark;
+            --bg: #080808;
+            --surface: #101010;
+            --surface-raised: #151515;
+            --text: #f5f5f5;
+            --muted: #929292;
+            --line: #262626;
+            --soft-line: rgba(255, 255, 255, .09);
+            --white: #fff;
+            --black: #000;
+            --content-width: 1220px;
+            --nav-height: 76px;
         }
 
-        * {
+        *,
+        *::before,
+        *::after {
             box-sizing: border-box;
-            margin: 0;
-            padding: 0;
+        }
+
+        html {
             scroll-behavior: smooth;
+            background: var(--bg);
         }
 
         body {
-            background-color: var(--bg-pure);
-            color: var(--text-muted);
-            font-family: var(--font-body);
-            line-height: 1.6;
+            min-width: 320px;
+            margin: 0;
             overflow-x: hidden;
-            position: relative;
-            -webkit-user-select: none;
-            -moz-user-select: none;
-            -ms-user-select: none;
-            user-select: none;
-            -webkit-touch-callout: none;
+            background: var(--bg);
+            color: var(--muted);
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
         }
 
         body::before {
-            content: "";
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100vh;
-            opacity: 0.03;
+            z-index: 50;
+            inset: 0;
+            content: "";
             pointer-events: none;
-            z-index: 9999;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: .025;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
+        a {
+            color: inherit;
+        }
+
+        button,
+        a {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        button,
+        input {
+            font: inherit;
+        }
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 2px solid var(--white);
+            outline-offset: 4px;
         }
 
         .container-inner {
-            width: 100%;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 100px 20px 60px 20px;
+            width: min(100% - 48px, var(--content-width));
+            margin-inline: auto;
+            padding-block: 86px 70px;
             position: relative;
-            z-index: 10;
+            z-index: 1;
         }
 
-        /* ==========================================================================
-           #NAVBAR - Barra de Navegação
-           ========================================================================== */
+        /* Navegação principal */
         .navbar {
-            width: 100%;
-            background: linear-gradient(to bottom, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 100%);
             position: fixed;
-            top: 0;
-            left: 0;
             z-index: 100;
-            padding-top: 10px;
+            inset: 0 0 auto;
+            border-bottom: 1px solid rgba(255, 255, 255, .055);
+            background: rgba(8, 8, 8, .84);
+            -webkit-backdrop-filter: blur(18px);
+            backdrop-filter: blur(18px);
         }
+
         .nav-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 20px;
+            width: min(100% - 48px, var(--content-width));
+            min-height: var(--nav-height);
+            margin-inline: auto;
             display: flex;
+            align-items: center;
             justify-content: space-between;
-            align-items: center;
-        }
-        .logo-wrapper {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            text-decoration: none;
-        }
-        .logo-text .title {
-            font-family: var(--font-heading);
-            color: var(--text-pure);
-            font-size: 1.4rem;
-            font-weight: 700;
-            letter-spacing: 1px;
-        }
-        .nav-links {
-            display: flex;
-            gap: 40px;
-            align-items: center;
-        }
-        .nav-links a {
-            font-family: var(--font-heading);
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            color: var(--text-muted);
-            text-decoration: none;
-            transition: all 0.3s ease;
-        }
-        .nav-links a:hover,
-        .nav-links a.active {
-            color: var(--text-pure);
-        }
-        .btn-talk {
-            background-color: var(--accent-color);
-            color: #000 !important;
-            padding: 8px 20px;
-            font-size: 0.8rem !important;
-            font-weight: 700;
-            border-radius: 4px;
-        }
-        .btn-talk:hover {
-            background-color: var(--text-pure);
-        }
-
-        /* ==========================================================================
-           #HERO - Tela Inicial
-           ========================================================================== */
-        .hero-fullscreen {
-            height: 100vh;
-            width: 100%;
-            background-image: url('unmoshehero.webp');
-            background-size: cover;
-            background-position: center top;
-            position: relative;
-            display: flex;
-            align-items: center;
-            z-index: 1;
-        }
-        .hero-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, rgba(16,16,16,0.95) 0%, rgba(16,16,16,0.6) 50%, rgba(16,16,16,0.1) 100%);
-            z-index: 2;
-            pointer-events: none;
-        }
-        .hero-bottom-fade {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 150px;
-            background: linear-gradient(to top, var(--bg-pure) 0%, transparent 100%);
-            z-index: 3;
-            pointer-events: none;
-        }
-        .hero-content {
-            position: relative;
-            z-index: 10;
-            max-width: 1200px;
-            margin: 0 auto;
-            width: 100%;
-            padding: 0 20px;
-            margin-top: 80px;
-        }
-        .hero-hello {
-            color: var(--accent-color);
-            font-family: var(--font-heading);
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-bottom: 15px;
-            display: block;
-        }
-        .hero-title {
-            font-family: var(--font-heading);
-            font-size: 8rem;
-            font-weight: 700;
-            color: var(--text-pure);
-            line-height: 1;
-            margin-bottom: 20px;
-            letter-spacing: -2px;
-            text-transform: uppercase;
-        }
-        .hero-role {
-            font-family: var(--font-heading);
-            font-size: 1rem;
-            color: var(--text-pure);
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            margin-bottom: 40px;
-        }
-        .hero-socials {
-            display: flex;
-            gap: 15px;
-        }
-        .hero-socials a {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 45px;
-            height: 45px;
-            border-radius: 50%;
-            background-color: rgba(255, 255, 255, 0.05);
-            color: var(--text-pure);
-            text-decoration: none;
-            font-size: 1.2rem;
-            transition: all 0.3s ease;
-        }
-        .hero-socials a:hover {
-            background-color: var(--accent-color);
-            color: #000;
-            transform: translateY(-3px);
-        }
-
-        /* ==========================================================================
-           #SECTIONS - Cabeçalhos de Seção
-           ========================================================================== */
-        .section-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-            margin-bottom: 50px;
-            position: relative;
-        }
-        .title-wrap {
-            position: relative;
-        }
-        .section-number {
-            color: var(--accent-color);
-            font-family: var(--font-heading);
-            font-size: 1.2rem;
-            font-weight: 700;
-            display: block;
-            margin-bottom: 5px;
-        }
-        .section-title {
-            font-family: var(--font-heading);
-            font-size: 4rem;
-            font-weight: 700;
-            color: var(--text-pure);
-            letter-spacing: -1px;
-            text-transform: capitalize;
-            position: relative;
-            z-index: 2;
-        }
-        .section-watermark {
-            position: absolute;
-            top: 50%;
-            left: -20px;
-            transform: translateY(-50%);
-            font-family: var(--font-heading);
-            font-size: 8rem;
-            font-weight: 700;
-            color: rgba(255, 255, 255, 0.02);
-            z-index: 1;
-            text-transform: uppercase;
-            pointer-events: none;
-            white-space: nowrap;
-        }
-
-        /* ==========================================================================
-           #CARDS - Projetos (Estilo Services)
-           ========================================================================== */
-        .content-section {
-            margin-bottom: 120px;
-        }
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 30px;
         }
-        .service-card {
-            background-color: var(--bg-card);
-            padding: 50px 40px;
-            border-radius: 8px;
+
+        .logo-wrapper {
+            display: inline-flex;
+            align-items: center;
             text-decoration: none;
+        }
+
+        .logo-text .title {
+            color: var(--text);
+            font-size: 1.35rem;
+            font-weight: 900;
+            letter-spacing: -.08em;
+        }
+
+        .nav-links {
             display: flex;
-            flex-direction: column;
-            justify-content: flex-start;
-            transition: transform 0.3s ease;
+            align-items: center;
+            justify-content: flex-end;
+            gap: clamp(18px, 2.8vw, 38px);
         }
-        .service-card:hover {
-            transform: translateY(-10px);
-        }
-        .service-card.highlight {
-            background-color: var(--accent-highlight);
-        }
-        .service-icon {
-            width: 45px;
-            height: 45px;
-            margin-bottom: 30px;
-            object-fit: cover;
-            border-radius: 6px;
-        }
-        .service-title {
-            font-family: var(--font-heading);
-            font-size: 1.5rem;
-            color: var(--text-pure);
-            margin-bottom: 15px;
+
+        .nav-btn {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 0;
+            color: #929292;
+            font-size: .72rem;
             font-weight: 700;
-        }
-        .service-card.highlight .service-title {
-            color: #111;
-        }
-        .service-desc {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            line-height: 1.6;
-        }
-        .service-card.highlight .service-desc {
-            color: #333;
-        }
-
-        /* ==========================================================================
-           #GRID-CARDS - Conexões / Games
-           ========================================================================== */
-        .grid-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-            gap: 15px;
-            margin-top: 30px;
-        }
-        .grid-card {
-            background: #1a1a1a;
-            border: 1px solid #252525;
-            aspect-ratio: 1 / 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
+            letter-spacing: .09em;
             text-decoration: none;
-            border-radius: 6px;
-            transition: background 0.3s ease;
-            padding: 20px;
-        }
-        .grid-card:hover {
-            background: #252525;
-        }
-        .grid-card .favicon {
-            width: 40px;
-            height: 40px;
-            margin-bottom: 15px;
-            border-radius: 8px;
-        }
-        .grid-card span {
-            font-family: var(--font-heading);
-            font-size: 0.9rem;
-            color: var(--text-pure);
-            letter-spacing: 1px;
             text-transform: uppercase;
-            text-align: center;
+            transition: color .2s ease;
         }
 
-        /* ==========================================================================
-           #SOBRE - Página de Apresentação
-           ========================================================================== */
-        .about-intro-block {
+        .nav-btn:hover,
+        .nav-btn.active {
+            color: var(--white);
+        }
+
+        .nav-btn.active::after {
+            position: absolute;
+            right: 0;
+            bottom: 1px;
+            left: 0;
+            height: 2px;
+            content: "";
+            background: var(--white);
+        }
+
+        .nav-icon {
+            display: none;
+        }
+
+        .btn-talk {
+            padding: 10px 17px;
+            border: 1px solid #464646;
+            color: var(--white);
+            transition: background .2s ease, color .2s ease, border-color .2s ease;
+        }
+
+        .btn-talk:hover {
+            border-color: var(--white);
+            background: var(--white);
+            color: var(--black);
+        }
+
+        .btn-talk::after {
+            display: none;
+        }
+
+        /* Hero da página inicial */
+        .hero {
+            position: relative;
+            min-height: min(900px, 100svh);
+            overflow: hidden;
             display: flex;
-            flex-direction: column;
             align-items: center;
-            gap: 18px;
-            margin-bottom: 50px;
-            text-align: center;
+            padding: calc(var(--nav-height) + 48px) 24px 60px;
+            isolation: isolate;
         }
-        .about-avatar {
-            width: 110px;
-            height: 110px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #262626, #161616);
-            display: flex;
+
+        .hero::before {
+            position: absolute;
+            z-index: -1;
+            inset: 0;
+            content: "";
+            background:
+                radial-gradient(ellipse at 78% 48%, rgba(255, 255, 255, .09), transparent 34%),
+                linear-gradient(115deg, #080808 0%, #0b0b0b 58%, #080808 100%);
+        }
+
+        .hero-inner {
+            width: min(100%, var(--content-width));
+            min-height: 590px;
+            margin-inline: auto;
+            display: grid;
+            grid-template-columns: minmax(0, 1.08fr) minmax(300px, .92fr);
             align-items: center;
-            justify-content: center;
-            font-size: 3.2rem;
-            color: var(--accent-color);
-            border: 2px solid #2e2e2e;
-            box-shadow: 0 0 40px rgba(255,255,255,0.03);
-            flex-shrink: 0;
+            gap: 34px;
         }
-        .about-tagline {
-            font-family: var(--font-heading);
-            font-size: 0.9rem;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            color: var(--accent-color);
-        }
-        .about-lead {
-            max-width: 820px;
-            margin: 0 auto 60px;
-            text-align: center;
+
+        .hero-copy {
             position: relative;
             z-index: 2;
-        }
-        .about-lead p {
-            font-size: 1.1rem;
-            line-height: 1.9;
-            color: var(--text-muted);
-        }
-        .about-lead strong {
-            color: var(--text-pure);
+            padding-block: 50px;
         }
 
-        /* Ficha Técnica */
-        .about-facts {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-            gap: 15px;
-            margin-bottom: 70px;
-        }
-        .fact-card {
-            background: var(--bg-card);
-            border: 1px solid #252525;
-            border-radius: 8px;
-            padding: 28px 18px;
-            text-align: center;
-            transition: transform 0.35s ease, border-color 0.35s ease;
-        }
-        .fact-card:hover {
-            transform: translateY(-6px);
-            border-color: var(--accent-color);
-        }
-        .fact-card i {
-            font-size: 1.5rem;
-            color: var(--accent-color);
-            margin-bottom: 14px;
-            display: block;
-        }
-        .fact-label {
-            display: block;
-            font-family: var(--font-heading);
-            font-size: 0.7rem;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            color: var(--text-muted);
-            margin-bottom: 6px;
-        }
-        .fact-value {
-            display: block;
-            font-family: var(--font-heading);
-            font-size: 1.05rem;
-            color: var(--text-pure);
+        .hero-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 22px;
+            color: #aaa;
+            font-size: .74rem;
             font-weight: 700;
-            letter-spacing: 1px;
-        }
-
-        /* Título de seção interna */
-        .about-section-title {
-            font-family: var(--font-heading);
-            font-size: 1.7rem;
-            color: var(--text-pure);
+            letter-spacing: .2em;
             text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-bottom: 30px;
-            position: relative;
-            padding-bottom: 15px;
-        }
-        .about-section-title::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 60px;
-            height: 3px;
-            background: var(--accent-color);
         }
 
-        /* Grid de Interesses */
-        .interest-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 20px;
-            margin-bottom: 70px;
+        .hero-kicker::before {
+            width: 28px;
+            height: 1px;
+            content: "";
+            background: #8c8c8c;
         }
-        .interest-card {
-            background: var(--bg-card);
-            border-left: 3px solid var(--accent-color);
-            border-radius: 6px;
-            padding: 30px 26px;
-            transition: transform 0.35s ease, background 0.35s ease;
+
+        .hero-title {
+            max-width: 780px;
+            margin: 0 0 18px -7px;
+            color: var(--text);
+            font-size: clamp(5.1rem, 11.8vw, 10.5rem);
+            font-weight: 900;
+            letter-spacing: -.105em;
+            line-height: .88;
         }
-        .interest-card:hover {
-            transform: translateX(6px);
-            background: #222;
+
+        .hero-role {
+            margin: 0 0 18px;
+            color: #ededed;
+            font-size: clamp(.8rem, 1.2vw, 1rem);
+            font-weight: 700;
+            letter-spacing: .17em;
+            line-height: 1.6;
+            text-transform: uppercase;
         }
-        .interest-card i {
-            font-size: 1.5rem;
-            color: var(--accent-color);
-            margin-bottom: 16px;
+
+        .hero-description {
+            max-width: 450px;
+            margin: 0 0 28px;
+            color: var(--muted);
+            font-size: .95rem;
+            line-height: 1.85;
+        }
+
+        .hero-socials {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .hero-socials a {
+            width: 43px;
+            height: 43px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #292929;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .025);
+            color: #dedede;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: transform .2s ease, background .2s ease, color .2s ease, border-color .2s ease;
+        }
+
+        .hero-socials a:hover {
+            transform: translateY(-4px);
+            border-color: var(--white);
+            background: var(--white);
+            color: var(--black);
+        }
+
+        .hero-portrait-wrap {
+            position: relative;
+            align-self: stretch;
+            min-height: 480px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        .hero-portrait-wrap::after {
+            position: absolute;
+            z-index: -1;
+            right: 2%;
+            bottom: 4%;
+            left: 2%;
+            height: 55%;
+            content: "";
+            background: radial-gradient(ellipse, rgba(255, 255, 255, .11), transparent 68%);
+            filter: blur(12px);
+        }
+
+        .hero-photo {
             display: block;
-        }
-        .interest-card h4 {
-            font-family: var(--font-heading);
-            font-size: 1.15rem;
-            color: var(--text-pure);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 10px;
-        }
-        .interest-card p {
-            font-size: 0.92rem;
-            color: var(--text-muted);
-            line-height: 1.65;
-        }
-
-        /* Problemas Conhecidos */
-        .about-issues {
-            max-width: 700px;
-            margin: 0 auto 70px;
-            background: var(--bg-card);
-            border-left: 3px solid #666;
-            padding: 30px;
-            border-radius: 6px;
-        }
-        .about-issues h4 {
-            font-family: var(--font-heading);
-            text-transform: uppercase;
-            color: var(--accent-color);
-            font-size: 0.9rem;
-            letter-spacing: 2px;
-            margin-bottom: 20px;
-        }
-        .about-issues p {
-            font-size: 0.95rem;
-            color: var(--text-muted);
-            margin-bottom: 12px;
-            padding-left: 20px;
-            position: relative;
-        }
-        .about-issues p::before {
-            content: '▸';
-            position: absolute;
-            left: 0;
-            color: var(--accent-color);
-        }
-        .about-issues p:last-child {
-            margin-bottom: 0;
-        }
-        .about-issues strong {
-            color: var(--text-pure);
+            width: min(112%, 570px);
+            max-height: min(82svh, 760px);
+            object-fit: contain;
+            object-position: center bottom;
+            filter: drop-shadow(0 18px 50px rgba(0, 0, 0, .5));
+            /* Faz a parte inferior desaparecer suavemente no fundo escuro do hero. */
+            -webkit-mask-image: linear-gradient(
+                to bottom,
+                #000 0%,
+                #000 76%,
+                rgba(0, 0, 0, .9) 84%,
+                rgba(0, 0, 0, .55) 92%,
+                transparent 100%
+            );
+            mask-image: linear-gradient(
+                to bottom,
+                #000 0%,
+                #000 76%,
+                rgba(0, 0, 0, .9) 84%,
+                rgba(0, 0, 0, .55) 92%,
+                transparent 100%
+            );
         }
 
-        /* Quote Box */
-        .about-quote-box {
-            position: relative;
-            background: linear-gradient(135deg, #1a1a1a 0%, #141414 100%);
-            border: 1px solid #2a2a2a;
-            border-radius: 10px;
-            padding: 55px 45px;
-            margin: 0 auto 70px;
-            max-width: 900px;
+        .photo-fallback {
+            display: none;
+            width: min(100%, 400px);
+            aspect-ratio: 4 / 5;
+            align-items: center;
+            justify-content: center;
+            border: 1px dashed #3a3a3a;
+            color: #777;
+            font-size: .75rem;
+            font-weight: 700;
+            letter-spacing: .12em;
             text-align: center;
-            overflow: hidden;
+            text-transform: uppercase;
         }
-        .about-quote-box::before {
-            content: '';
+
+        .hero-portrait-wrap.image-missing .photo-fallback {
+            display: flex;
+        }
+
+        .hero-portrait-wrap.image-missing .hero-photo {
+            display: none;
+        }
+
+        /* Cabeçalhos e seções */
+        .content-section {
+            margin-bottom: 112px;
+        }
+
+        .section-header {
+            margin-bottom: 34px;
+        }
+
+        .section-number {
+            display: block;
+            margin-bottom: 8px;
+            color: #777;
+            font-size: .68rem;
+            font-weight: 800;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+        }
+
+        .section-title {
+            margin: 0;
+            color: var(--text);
+            font-size: clamp(2.35rem, 5vw, 4.3rem);
+            font-weight: 900;
+            letter-spacing: -.075em;
+            line-height: 1;
+        }
+
+        .section-description {
+            max-width: 660px;
+            margin: 15px 0 0;
+            color: var(--muted);
+            font-size: .92rem;
+        }
+
+        /* Comunidades */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .service-card {
+            min-height: 220px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: flex-end;
+            padding: 26px;
+            border: 1px solid var(--line);
+            background: linear-gradient(145deg, #151515, #0e0e0e);
+            text-decoration: none;
+            transition: transform .25s ease, border-color .25s ease, background .25s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-color: #626262;
+            background: #171717;
+        }
+
+        .service-icon {
+            width: 44px;
+            height: 44px;
+            margin-bottom: auto;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .service-title {
+            margin: 27px 0 7px;
+            color: var(--text);
+            font-size: 1.2rem;
+            font-weight: 800;
+            letter-spacing: -.035em;
+        }
+
+        .service-desc {
+            max-width: 290px;
+            margin: 0;
+            color: var(--muted);
+            font-size: .78rem;
+            line-height: 1.7;
+        }
+
+        .service-card.highlight {
+            border-color: #dedede;
+            background: #e9e9e9;
+        }
+
+        .service-card.highlight .service-title {
+            color: #080808;
+        }
+
+        .service-card.highlight .service-desc {
+            color: #414141;
+        }
+
+        /* Redes, comunidades e plataformas */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .grid-card {
+            min-height: 128px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 18px 10px;
+            border: 1px solid var(--line);
+            background: #0e0e0e;
+            text-decoration: none;
+            transition: border-color .2s ease, background .2s ease, transform .2s ease;
+        }
+
+        .grid-card:hover {
+            transform: translateY(-3px);
+            border-color: #5a5a5a;
+            background: #171717;
+        }
+
+        .grid-card .favicon {
+            width: 30px;
+            height: 30px;
+            border-radius: 7px;
+        }
+
+        .grid-card span {
+            color: #e6e6e6;
+            font-size: .7rem;
+            font-weight: 700;
+            letter-spacing: .04em;
+            text-align: center;
+        }
+
+        /* Página Sobre mim: somente texto e ícones, sem cards */
+        .page-top {
+            margin-bottom: 55px;
+            text-align: center;
+        }
+
+        .page-top .section-title {
+            font-size: clamp(3rem, 7vw, 5.8rem);
+        }
+
+        .page-top .section-description {
+            margin-inline: auto;
+        }
+
+        .about-copy {
+            width: min(100%, 900px);
+            margin-inline: auto;
+        }
+
+        .about-paragraph {
+            display: grid;
+            grid-template-columns: 30px minmax(0, 1fr);
+            align-items: start;
+            gap: 20px;
+            padding: 24px 0;
+            border-bottom: 1px solid var(--soft-line);
+        }
+
+        .about-paragraph:first-child {
+            padding-top: 0;
+        }
+
+        .about-paragraph:last-child {
+            border-bottom: 0;
+        }
+
+        .about-paragraph i {
+            padding-top: 5px;
+            color: #d0d0d0;
+            font-size: 1.05rem;
+            text-align: center;
+        }
+
+        .about-paragraph p {
+            margin: 0;
+            color: #a5a5a5;
+            font-size: .96rem;
+            line-height: 1.95;
+        }
+
+        .about-paragraph strong {
+            color: var(--text);
+            font-weight: 700;
+        }
+
+        .about-signoff {
+            margin: 34px 0 0;
+            color: var(--text);
+            font-size: .95rem;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        /* Página Ebooks */
+        .ebooks-grid {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .ebook-item {
+            min-width: 0;
+        }
+
+        .ebook-cover {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 15px;
+            border: 1px solid #383838;
+            background: #111;
+            isolation: isolate;
+        }
+
+        .ebook-cover::before,
+        .ebook-cover::after {
             position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.04) 0%, transparent 60%);
+            z-index: -1;
+            content: "";
             pointer-events: none;
         }
-        .about-quote-box i {
-            font-size: 2rem;
-            color: var(--accent-color);
-            opacity: 0.4;
-            margin-bottom: 22px;
-            display: block;
-            position: relative;
-        }
-        .about-quote-box p {
-            font-family: var(--font-body);
-            font-style: italic;
-            font-size: 1.2rem;
-            color: var(--text-pure);
-            line-height: 1.85;
-            position: relative;
+
+        .ebook-cover::before {
+            width: 115%;
+            aspect-ratio: 1;
+            right: -38%;
+            bottom: -22%;
+            border: 1px solid rgba(255, 255, 255, .22);
+            border-radius: 50%;
+            box-shadow: 0 0 0 12px rgba(255,255,255,.025), 0 0 0 28px rgba(255,255,255,.02);
         }
 
-        /* Fechamento */
-        .about-closing {
-            max-width: 800px;
-            margin: 0 auto;
-            text-align: center;
-            padding-top: 45px;
-            border-top: 1px solid #1f1f1f;
-        }
-        .about-closing p {
-            font-size: 1rem;
-            line-height: 1.85;
-            color: var(--text-muted);
-            margin-bottom: 18px;
-        }
-        .about-closing p:first-child {
-            color: var(--text-pure);
-            font-size: 1.15rem;
-            margin-bottom: 25px;
-        }
-        .about-closing strong {
-            color: var(--text-pure);
+        .ebook-cover::after {
+            inset: 0;
+            opacity: .32;
+            background: repeating-linear-gradient(135deg, transparent 0 12px, rgba(255,255,255,.055) 13px 14px);
         }
 
-        /* ==========================================================================
-           #CONSTRUCAO - Página Projetos (Em Construção)
-           ========================================================================== */
-        .construction-wrapper {
-            text-align: center;
-            max-width: 900px;
-            margin: 0 auto;
+        .cover-2 { background: linear-gradient(155deg, #292929, #080808 72%); }
+        .cover-2::before { width: 80%; right: -15%; bottom: 12%; border-radius: 0; transform: rotate(28deg); }
+        .cover-3 { background: linear-gradient(25deg, #050505, #242424 58%, #111); }
+        .cover-3::before { width: 75%; right: 12%; bottom: -34%; border-width: 22px; opacity: .35; }
+        .cover-4 { background: linear-gradient(145deg, #343434, #0a0a0a 68%); }
+        .cover-4::before { width: 130%; right: -50%; bottom: -42%; border-radius: 0; transform: rotate(-35deg); }
+        .cover-5 { background: linear-gradient(160deg, #050505, #1e1e1e 55%, #090909); }
+        .cover-5::before { width: 110%; right: -42%; bottom: 8%; border-style: dashed; }
+        .cover-6 { background: linear-gradient(35deg, #282828, #090909 64%); }
+        .cover-6::before { width: 65%; right: 18%; bottom: -23%; border-width: 2px; box-shadow: 0 0 0 9px rgba(255,255,255,.05), 0 0 0 24px rgba(255,255,255,.035), 0 0 0 42px rgba(255,255,255,.02); }
+
+        .cover-meta,
+        .cover-title,
+        .cover-bottom {
+            position: relative;
+            z-index: 1;
         }
-        .construction-badge {
-            display: inline-block;
-            background: #2a2a2a;
-            color: var(--accent-color);
-            padding: 8px 20px;
-            border-radius: 20px;
-            font-family: var(--font-heading);
-            font-size: 0.75rem;
-            letter-spacing: 2px;
+
+        .cover-meta,
+        .cover-bottom {
+            color: #c5c5c5;
+            font-size: .48rem;
+            font-weight: 800;
+            letter-spacing: .16em;
+            line-height: 1.5;
             text-transform: uppercase;
-            margin-bottom: 30px;
-            border: 1px solid #333;
         }
-        .construction-badge i {
-            margin-right: 8px;
+
+        .cover-title {
+            margin: auto 0;
+            color: #f4f4f4;
+            font-size: clamp(.82rem, 1.15vw, 1.15rem);
+            font-weight: 900;
+            letter-spacing: -.055em;
+            line-height: 1.05;
+            overflow-wrap: anywhere;
+            text-transform: uppercase;
         }
-        .construction-lead {
-            font-size: 1.1rem;
-            line-height: 1.9;
-            margin-bottom: 60px;
-            color: var(--text-muted);
+
+        .ebook-name {
+            min-height: 46px;
+            margin: 13px 0 10px;
+            color: #ededed;
+            font-size: .76rem;
+            font-weight: 700;
+            line-height: 1.45;
         }
-        .construction-lead strong {
-            color: var(--text-pure);
+
+        .ebook-action {
+            width: 100%;
+            min-height: 40px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 9px 10px;
+            border: 1px solid #383838;
+            background: #000;
+            color: #fff;
+            cursor: pointer;
+            font-size: .65rem;
+            font-weight: 800;
+            letter-spacing: .1em;
+            text-decoration: none;
+            text-transform: uppercase;
+            transition: background .2s ease, color .2s ease, border-color .2s ease;
         }
-        .construction-grid {
+
+        .ebook-action:hover {
+            border-color: #fff;
+            background: #fff;
+            color: #000;
+        }
+
+        .ebooks-note {
+            margin: 32px 0 0;
+            color: #747474;
+            font-size: .72rem;
+            line-height: 1.7;
+        }
+
+        /* Projetos */
+        .project-list {
+            width: min(100%, 880px);
+            margin-inline: auto;
+        }
+
+        .project-row {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            grid-template-columns: 30px minmax(0, 1fr);
             gap: 20px;
-            margin-bottom: 60px;
-        }
-        .construction-card {
-            background: var(--bg-card);
-            border: 1px dashed #2a2a2a;
-            border-radius: 8px;
-            padding: 35px 25px;
-            text-align: center;
-            position: relative;
-            transition: border-color 0.3s ease, transform 0.3s ease;
-        }
-        .construction-card:hover {
-            border-color: #444;
-            transform: translateY(-5px);
-        }
-        .construction-card i {
-            font-size: 2rem;
-            color: var(--accent-color);
-            margin-bottom: 18px;
-            display: block;
-            opacity: 0.7;
-        }
-        .construction-card h4 {
-            font-family: var(--font-heading);
-            font-size: 1.1rem;
-            color: var(--text-pure);
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-bottom: 12px;
-        }
-        .construction-card p {
-            font-size: 0.88rem;
-            color: var(--text-muted);
-            line-height: 1.6;
-        }
-        .construction-status {
-            display: inline-block;
-            font-family: var(--font-heading);
-            font-size: 0.65rem;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            color: #666;
-            margin-top: 15px;
-            padding: 4px 10px;
-            border: 1px solid #333;
-            border-radius: 3px;
-        }
-        .construction-footer {
-            font-style: italic;
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            padding-top: 30px;
-            border-top: 1px solid #1f1f1f;
-            max-width: 600px;
-            margin: 0 auto;
+            padding: 23px 0;
+            border-bottom: 1px solid var(--soft-line);
         }
 
-        /* ==========================================================================
-           #UTILITARIOS - SPA e Animações
-           ========================================================================== */
+        .project-row:last-child {
+            border-bottom: 0;
+        }
+
+        .project-row i {
+            padding-top: 5px;
+            color: #d0d0d0;
+            text-align: center;
+        }
+
+        .project-row h3 {
+            margin: 0 0 5px;
+            color: var(--text);
+            font-size: .95rem;
+            font-weight: 800;
+        }
+
+        .project-row p {
+            margin: 0;
+            color: var(--muted);
+            font-size: .84rem;
+            line-height: 1.8;
+        }
+
+        .project-status {
+            display: inline-block;
+            margin-top: 8px;
+            color: #777;
+            font-size: .58rem;
+            font-weight: 800;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+        }
+
+        /* Rodapé e voltar ao topo */
+        .site-footer {
+            padding: 34px 20px 38px;
+            border-top: 1px solid #1b1b1b;
+            background: var(--bg);
+            text-align: center;
+        }
+
+        .copyright {
+            color: #717171;
+            font-size: .65rem;
+            font-weight: 700;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+        }
+
+        .back-to-top {
+            position: fixed;
+            z-index: 90;
+            right: 25px;
+            bottom: 25px;
+            width: 48px;
+            height: 48px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #3b3b3b;
+            border-radius: 50%;
+            background: #f1f1f1;
+            color: #050505;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: opacity .2s ease, visibility .2s ease, transform .2s ease, background .2s ease;
+        }
+
+        .back-to-top.is-visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .back-to-top:hover {
+            background: #cfcfcf;
+        }
+
+        /* Animações discretas */
         .secao-pagina {
             display: none;
-            animation: fadeIn 0.5s ease forwards;
+            animation: page-in .35s ease both;
         }
+
         .secao-ativa {
             display: block;
         }
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
+
+        @keyframes page-in {
+            from { opacity: 0; transform: translateY(7px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
-        /* ==========================================================================
-           #FOOTER - Rodapé
-           ========================================================================== */
-        .site-footer {
-            border-top: 1px solid #1a1a1a;
-            background-color: var(--bg-pure);
-            padding: 40px 20px;
-            text-align: center;
-            position: relative;
-            z-index: 10;
-        }
-        .copyright {
-            font-family: var(--font-heading);
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            letter-spacing: 1px;
-            text-transform: uppercase;
-        }
+        @media (max-width: 1050px) {
+            .ebooks-grid {
+                gap: 13px;
+            }
 
-        /* ==========================================================================
-           #RESPONSIVO - Media Queries
-           ========================================================================== */
-        @media (max-width: 900px) {
-            .hero-title { font-size: 5rem; }
-            .section-title { font-size: 3rem; }
-            .section-watermark { font-size: 5rem; left: 0; }
-            .section-header { flex-direction: column; align-items: flex-start; gap: 20px; }
+            .ebook-cover {
+                padding: 12px;
+            }
+
+            .cover-title {
+                font-size: clamp(.72rem, 1.3vw, 1rem);
+            }
+
+            .grid-container {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
         }
 
         @media (max-width: 768px) {
+            :root {
+                --nav-height: 0px;
+            }
+
+            body {
+                padding-bottom: calc(76px + env(safe-area-inset-bottom));
+            }
+
             .navbar {
-                background: rgba(0,0,0,0.92);
-                padding-top: 0;
-                -webkit-backdrop-filter: blur(8px);
-                backdrop-filter: blur(8px);
+                inset: auto 0 0;
+                border-top: 1px solid #292929;
+                border-bottom: 0;
+                background: rgba(7, 7, 7, .96);
+                -webkit-backdrop-filter: blur(20px);
+                backdrop-filter: blur(20px);
             }
+
             .nav-container {
-                flex-direction: row;
-                justify-content: space-between;
-                gap: 10px;
-                padding: 12px 15px;
+                width: 100%;
+                min-height: 68px;
+                padding: 6px 7px calc(6px + env(safe-area-inset-bottom));
+                justify-content: center;
             }
-            .logo-text .title { font-size: 1.1rem; }
+
+            .logo-wrapper {
+                display: none;
+            }
+
             .nav-links {
-                flex-wrap: nowrap;
-                gap: 10px;
-                justify-content: flex-end;
+                width: 100%;
+                display: grid;
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                gap: 2px;
             }
-            .nav-links a {
-                font-size: 0.65rem;
-                letter-spacing: 1px;
+
+            .nav-btn {
+                min-width: 0;
+                min-height: 54px;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 4px;
+                padding: 6px 2px;
+                border-radius: 8px;
+                color: #858585;
+                font-size: .55rem;
+                letter-spacing: .025em;
+                line-height: 1.2;
+                white-space: nowrap;
             }
+
+            .nav-btn.active {
+                background: #171717;
+                color: #fff;
+            }
+
+            .nav-btn.active::after {
+                right: 34%;
+                bottom: 2px;
+                left: 34%;
+                height: 2px;
+            }
+
+            .nav-icon {
+                display: block;
+                font-size: .98rem;
+            }
+
             .btn-talk {
-                padding: 6px 10px;
-                font-size: 0.65rem !important;
+                display: none;
             }
 
-            .container-inner { padding: 85px 15px 50px 15px; }
+            .container-inner {
+                width: min(100% - 32px, var(--content-width));
+                padding-block: 58px 45px;
+            }
 
-            .hero-content { margin-top: 30px; padding: 0 20px; }
-            .hero-title { font-size: 4rem; }
-            .hero-role { font-size: 0.85rem; letter-spacing: 2px; margin-bottom: 30px; }
+            .hero {
+                min-height: min(790px, 92svh);
+                padding: 25px 18px 35px;
+            }
 
-            .section-title { font-size: 2.5rem; }
-            .section-watermark { font-size: 4rem; }
+            .hero-inner {
+                min-height: 560px;
+                grid-template-columns: minmax(0, 1fr) minmax(120px, .78fr);
+                gap: 7px;
+            }
 
-            .services-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
-            .service-card { padding: 18px 10px; align-items: center; text-align: center; }
-            .service-icon { margin-bottom: 10px; width: 35px; height: 35px; }
-            .service-title { font-size: 0.85rem; margin-bottom: 0; word-break: break-word; }
-            .service-desc { display: none; }
+            .hero-copy {
+                padding-block: 25px;
+            }
 
-            .grid-container { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+            .hero-kicker {
+                gap: 8px;
+                margin-bottom: 16px;
+                font-size: .57rem;
+                letter-spacing: .13em;
+            }
 
-            .about-avatar { width: 85px; height: 85px; font-size: 2.4rem; }
-            .about-tagline { font-size: 0.78rem; letter-spacing: 2px; }
-            .about-lead p { font-size: 1rem; }
-            .about-facts { grid-template-columns: repeat(3, 1fr); gap: 12px; }
-            .about-quote-box { padding: 40px 25px; }
-            .about-quote-box p { font-size: 1.05rem; }
-            .about-section-title { font-size: 1.4rem; }
-            .about-issues { padding: 25px 20px; }
+            .hero-kicker::before {
+                width: 18px;
+            }
 
-            .construction-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
-            .construction-card { padding: 25px 15px; }
-            .construction-card i { font-size: 1.5rem; }
-            .construction-card h4 { font-size: 0.85rem; letter-spacing: 1px; }
-            .construction-card p { font-size: 0.8rem; }
-            .construction-lead { font-size: 1rem; margin-bottom: 40px; }
+            .hero-title {
+                margin-left: -4px;
+                font-size: clamp(3.25rem, 11vw, 5.7rem);
+                letter-spacing: -.105em;
+            }
+
+            .hero-role {
+                margin-bottom: 12px;
+                font-size: .59rem;
+                letter-spacing: .1em;
+            }
+
+            .hero-description {
+                margin-bottom: 18px;
+                font-size: .72rem;
+                line-height: 1.7;
+            }
+
+            .hero-socials {
+                gap: 7px;
+            }
+
+            .hero-socials a {
+                width: 34px;
+                height: 34px;
+                font-size: .83rem;
+            }
+
+            .hero-portrait-wrap {
+                min-height: 350px;
+                align-items: center;
+            }
+
+            .hero-photo {
+                width: 110%;
+                max-height: 68svh;
+            }
+
+            .photo-fallback {
+                font-size: .55rem;
+                padding: 10px;
+            }
+
+            .content-section {
+                margin-bottom: 78px;
+            }
+
+            .section-header {
+                margin-bottom: 25px;
+            }
+
+            .section-title {
+                font-size: clamp(2.1rem, 8vw, 3.5rem);
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
+            }
+
+            .service-card {
+                min-height: 190px;
+                padding: 17px;
+            }
+
+            .service-title {
+                margin-top: 22px;
+                font-size: 1rem;
+            }
+
+            .service-desc {
+                font-size: .69rem;
+            }
+
+            .grid-container {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 9px;
+            }
+
+            .grid-card {
+                min-height: 105px;
+                gap: 9px;
+                padding: 13px 5px;
+            }
+
+            .grid-card span {
+                font-size: .62rem;
+            }
+
+            .page-top {
+                margin-bottom: 38px;
+            }
+
+            .about-paragraph,
+            .project-row {
+                grid-template-columns: 24px minmax(0, 1fr);
+                gap: 13px;
+                padding: 19px 0;
+            }
+
+            .about-paragraph p {
+                font-size: .88rem;
+                line-height: 1.85;
+            }
+
+            .ebooks-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 20px 12px;
+            }
+
+            .ebook-cover {
+                padding: 10px;
+            }
+
+            .cover-meta,
+            .cover-bottom {
+                font-size: .4rem;
+            }
+
+            .cover-title {
+                font-size: clamp(.68rem, 2.6vw, .95rem);
+            }
+
+            .ebook-name {
+                min-height: 42px;
+                margin: 9px 0 8px;
+                font-size: .65rem;
+            }
+
+            .ebook-action {
+                min-height: 37px;
+                padding: 8px 5px;
+                font-size: .57rem;
+                letter-spacing: .07em;
+            }
+
+            .back-to-top {
+                right: 15px;
+                bottom: calc(88px + env(safe-area-inset-bottom));
+                width: 43px;
+                height: 43px;
+            }
+
+            .site-footer {
+                padding-bottom: 25px;
+            }
         }
 
-        @media (max-width: 480px) {
-            .container-inner { padding: 75px 12px 40px 12px; }
+        @media (max-width: 430px) {
+            .hero {
+                min-height: 690px;
+            }
 
-            .hero-title { font-size: 3rem; }
-            .hero-role { font-size: 0.75rem; letter-spacing: 1.5px; }
-            .hero-socials { gap: 10px; }
-            .hero-socials a { width: 40px; height: 40px; font-size: 1rem; }
+            .hero-inner {
+                min-height: 520px;
+                grid-template-columns: minmax(0, 1fr) minmax(105px, .7fr);
+            }
 
-            .section-title { font-size: 2rem; }
-            .section-watermark { font-size: 3.5rem; }
-            .section-number { font-size: 1rem; }
+            .hero-title {
+                font-size: clamp(3rem, 12vw, 4.5rem);
+            }
 
-            .services-grid { gap: 8px; }
-            .service-card { padding: 14px 6px; }
-            .service-title { font-size: 0.75rem; line-height: 1.2; }
-            .service-icon { width: 30px; height: 30px; margin-bottom: 8px; }
+            .hero-description {
+                font-size: .67rem;
+            }
 
-            .grid-container { grid-template-columns: repeat(3, 1fr); gap: 8px; }
-            .grid-card { padding: 10px 5px; }
-            .grid-card .favicon { width: 30px; height: 30px; margin-bottom: 8px; }
-            .grid-card span { font-size: 0.65rem; letter-spacing: 0.5px; word-break: break-word; }
+            .hero-portrait-wrap {
+                min-height: 300px;
+            }
 
-            .about-facts { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-            .fact-card { padding: 18px 10px; }
-            .fact-card i { font-size: 1.2rem; margin-bottom: 8px; }
-            .fact-label { font-size: 0.6rem; letter-spacing: 1px; }
-            .fact-value { font-size: 0.85rem; }
-            .interest-grid { grid-template-columns: 1fr; gap: 14px; }
-            .interest-card { padding: 24px 20px; }
-            .about-quote-box { padding: 30px 20px; margin-bottom: 50px; }
-            .about-quote-box p { font-size: 0.98rem; }
-            .about-quote-box i { font-size: 1.5rem; margin-bottom: 15px; }
-            .about-closing p { font-size: 0.92rem; }
-            .about-closing p:first-child { font-size: 1.05rem; }
-            .about-issues { padding: 20px 15px; margin-bottom: 50px; }
-            .about-issues h4 { font-size: 0.8rem; }
-            .about-issues p { font-size: 0.85rem; padding-left: 15px; }
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
 
-            .construction-grid { grid-template-columns: 1fr; }
-            .construction-badge { font-size: 0.65rem; padding: 6px 14px; }
+            .service-card {
+                min-height: 150px;
+            }
+
+            .service-icon {
+                width: 38px;
+                height: 38px;
+            }
+
+            .service-title {
+                margin-top: 18px;
+                margin-bottom: 4px;
+            }
+
+            .ebooks-grid {
+                gap: 18px 9px;
+            }
+
+            .ebook-cover {
+                padding: 8px;
+            }
+
+            .ebook-name {
+                font-size: .59rem;
+            }
+
+            .ebook-action {
+                font-size: .52rem;
+            }
+
+            .copyright {
+                font-size: .55rem;
+                letter-spacing: .07em;
+            }
         }
 
-        @media (max-width: 380px) {
-            .nav-links { gap: 8px; }
-            .nav-links a { font-size: 0.58rem; letter-spacing: 0.5px; }
-            .btn-talk { padding: 5px 8px; font-size: 0.58rem !important; }
-            .logo-text .title { font-size: 1rem; }
-            .hero-title { font-size: 2.6rem; }
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+            }
         }
     </style>
 </head>
 <body>
-
-    <!-- ======================================================================
-         #PARTICLES - Fundo animado
-         ====================================================================== -->
-    <div id="particles-js" style="position: fixed; width: 100%; height: 100%; top: 0; left: 0; z-index: 1; pointer-events: none;"></div>
-
-    <!-- ======================================================================
-         #NAVBAR - Menu principal
-         ====================================================================== -->
     <header class="navbar">
         <div class="nav-container">
-            <a href="#" class="logo-wrapper">
-                <div class="logo-text">
-                    <span class="title">unmoshe</span>
-                </div>
+            <a href="#inicio" class="logo-wrapper" data-page-link="inicio" aria-label="unmoshe — início">
+                <span class="logo-text"><span class="title">unmoshe</span></span>
             </a>
-            <nav class="nav-links">
-                <a href="#inicio" onclick="mudarPagina(event, 'inicio', this)" class="nav-btn active">Início</a>
-                <a href="#sobre" onclick="mudarPagina(event, 'sobre', this)" class="nav-btn">Sobre Mim</a>
-                <a href="#projetos" onclick="mudarPagina(event, 'projetos', this)" class="nav-btn">Projetos</a>
-                <a href="https://instagram.com/unmoshe" target="_blank" class="nav-btn btn-talk">CONTATO</a>
+
+            <nav class="nav-links" aria-label="Navegação principal">
+                <a href="#inicio" class="nav-btn active" data-page-link="inicio" aria-current="page">
+                    <i class="fa-solid fa-house nav-icon" aria-hidden="true"></i><span>Início</span>
+                </a>
+                <a href="#sobre" class="nav-btn" data-page-link="sobre">
+                    <i class="fa-solid fa-user nav-icon" aria-hidden="true"></i><span>Sobre mim</span>
+                </a>
+                <a href="#ebooks" class="nav-btn" data-page-link="ebooks">
+                    <i class="fa-solid fa-book-open nav-icon" aria-hidden="true"></i><span>Ebooks</span>
+                </a>
+                <a href="#projetos" class="nav-btn" data-page-link="projetos">
+                    <i class="fa-solid fa-layer-group nav-icon" aria-hidden="true"></i><span>Projetos</span>
+                </a>
+                <a href="https://instagram.com/unmoshe" target="_blank" rel="noopener noreferrer" class="nav-btn btn-talk">
+                    <span>Contato</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                </a>
             </nav>
         </div>
     </header>
 
     <main class="main-container">
+        <!-- INÍCIO -->
+        <section id="inicio" class="secao-pagina secao-ativa" aria-label="Página inicial">
+            <section class="hero">
+                <div class="hero-inner">
+                    <div class="hero-copy">
+                        <span class="hero-kicker">Olá, eu sou o</span>
+                        <h1 class="hero-title">Moshé<span>.</span></h1>
+                        <p class="hero-role">Autodidata · Polímata · (Quase) Poliglota</p>
+                        <p class="hero-description">Gosto de riffs barulhentos, novidades digitais e mundos virtuais onde pelo menos os problemas têm botão de reiniciar. Este é meu pequeno canto da internet.</p>
+                        <div class="hero-socials" aria-label="Redes sociais">
+                            <a href="https://instagram.com/unmoshe" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                            <a href="https://youtube.com/@unmoshe" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+                            <a href="https://discord.com/users/293465168526966784" target="_blank" rel="noopener noreferrer" aria-label="Discord"><i class="fab fa-discord" aria-hidden="true"></i></a>
+                            <a href="https://open.spotify.com/user/31jpghiqdhnw5v22d7j3t4ru7qta?si=8f0lDKEtR5yuQgqcTED27Q" target="_blank" rel="noopener noreferrer" aria-label="Spotify"><i class="fab fa-spotify" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
 
-        <!-- ==================================================================
-             #INICIO - Página Inicial
-             ================================================================== -->
-        <div id="inicio" class="secao-pagina secao-ativa">
-
-            <!-- #HERO - Apresentação fullscreen -->
-            <section class="hero-fullscreen">
-                <div class="hero-overlay"></div>
-                <div class="hero-content">
-                    <span class="hero-hello">Olá, eu sou o</span>
-                    <h1 class="hero-title">Moshé</h1>
-                    <p class="hero-role">Autodidata & Polímata</p>
-
-                    <div class="hero-socials">
-                        <a href="https://instagram.com/unmoshe" target="_blank"><i class="fab fa-instagram"></i></a>
-                        <a href="https://youtube.com/@unmoshe" target="_blank"><i class="fab fa-youtube"></i></a>
-                        <a href="https://discord.com/users/293465168526966784" target="_blank"><i class="fab fa-discord"></i></a>
-                        <a href="https://open.spotify.com/user/31jpghiqdhnw5v22d7j3t4ru7qta?si=8f0lDKEtR5yuQgqcTED27Q" target="_blank"><i class="fab fa-spotify"></i></a>
+                    <div class="hero-portrait-wrap">
+                        <!-- Coloque unmoshe.png na mesma pasta deste index.html. -->
+                        <img class="hero-photo" src="./unmoshe.png" alt="Retrato de Moshé" fetchpriority="high" onerror="this.closest('.hero-portrait-wrap').classList.add('image-missing')">
+                        <div class="photo-fallback" aria-hidden="true">Adicione<br>unmoshe.png</div>
                     </div>
                 </div>
-                <div class="hero-bottom-fade"></div>
             </section>
 
             <div class="container-inner">
-
-                <!-- #PORTFOLIO - Projetos concluídos -->
-                <section id="portfolio" class="content-section">
+                <section class="content-section" id="comunidades">
                     <div class="section-header">
-                        <div class="title-wrap">
-                            <span class="section-number">01.</span>
-                            <h2 class="section-title">Comunidades</h2>
-                            <span class="section-watermark">Comunidades</span>
-                        </div>
+                        <span class="section-number">01 / Onde a coisa acontece</span>
+                        <h2 class="section-title">Comunidades</h2>
                     </div>
 
                     <div class="services-grid">
-                        <a href="https://instagram.com/religiover" target="_blank" class="service-card highlight">
-                            <img src="icons/RLGOVER.webp" alt="Religiover" class="service-icon">
+                        <a href="https://instagram.com/religiover" target="_blank" rel="noopener noreferrer" class="service-card highlight">
+                            <img src="icons/RLGOVER.webp" alt="" class="service-icon" loading="lazy">
                             <h3 class="service-title">Religiover</h3>
-                            <p class="service-desc">Página de ateísmo, sátiras e conteúdo anti-religioso.</p>
+                            <p class="service-desc">Ateísmo, sátiras e críticas à religião. Fé cega não é exatamente meu departamento.</p>
                         </a>
-
-                        <a href="https://www.tiktok.com/@dosedehits" target="_blank" class="service-card">
-                            <img src="icons/DDH.webp" alt="Dose de Hits" class="service-icon">
+                        <a href="https://www.tiktok.com/@dosedehits" target="_blank" rel="noopener noreferrer" class="service-card">
+                            <img src="icons/DDH.webp" alt="" class="service-icon" loading="lazy">
                             <h3 class="service-title">Dose de Hits</h3>
-                            <p class="service-desc">A melhor seleção de trechos musicais legendados para expressar cada emoção.</p>
+                            <p class="service-desc">Trechos musicais legendados para quando uma música explica melhor que você.</p>
                         </a>
-
-                        <a href="https://youtube.com/@unmoshe/" target="_blank" class="service-card">
-                            <img src="https://yt3.googleusercontent.com/aXhQofEobScffBg4C8RXwkE6Nn1HyJ3DakjQ0gWvMrPzbo9Q26HBAJGRRK20GS2DcTUBMeCsmzg=s160-c-k-c0x00ffffff-no-rj" alt="Moshé do Youtube" class="service-icon">
+                        <a href="https://youtube.com/@unmoshe/" target="_blank" rel="noopener noreferrer" class="service-card">
+                            <img src="https://yt3.googleusercontent.com/aXhQofEobScffBg4C8RXwkE6Nn1HyJ3DakjQ0gWvMrPzbo9Q26HBAJGRRK20GS2DcTUBMeCsmzg=s160-c-k-c0x00ffffff-no-rj" alt="" class="service-icon" loading="lazy">
                             <h3 class="service-title">unmoshe</h3>
-                            <p class="service-desc">Canal de jogos, curiosidades e coisas aleatórias.</p>
+                            <p class="service-desc">Jogos, curiosidades e outros assuntos que surgiram durante uma pesquisa aleatória.</p>
                         </a>
                     </div>
                 </section>
 
-                <!-- #CONEXOES - Redes sociais -->
-                <section id="conexoes" class="content-section">
+                <section class="content-section" id="conexoes">
                     <div class="section-header">
-                        <div class="title-wrap">
-                            <span class="section-number">02.</span>
-                            <h2 class="section-title">Conexões</h2>
-                            <span class="section-watermark">Conexões</span>
-                        </div>
+                        <span class="section-number">02 / Pela internet</span>
+                        <h2 class="section-title">Conexões</h2>
                     </div>
-
                     <div class="grid-container">
-                        <a class="grid-card" href="https://www.facebook.com/unmoshe/" target="_blank">
-                            <img src="https://www.google.com/s2/favicons?domain=facebook.com&sz=128" alt="Facebook" class="favicon">
-                            <span>Facebook</span>
-                        </a>
-                        <a class="grid-card" href="https://www.reddit.com/user/unmoshe/" target="_blank">
-                            <img src="https://www.google.com/s2/favicons?domain=reddit.com&sz=128" alt="Reddit" class="favicon">
-                            <span>Reddit</span>
-                        </a>
-                        <a class="grid-card" href="https://t.me/umoshe" target="_blank">
-                            <img src="https://www.google.com/s2/favicons?domain=t.me&sz=128" alt="Telegram" class="favicon">
-                            <span>Telegram</span>
-                        </a>
-                        <a class="grid-card" href="https://www.twitch.tv/unmoshe" target="_blank">
-                            <img src="https://www.google.com/s2/favicons?domain=twitch.tv&sz=128" alt="Twitch" class="favicon">
-                            <span>Twitch</span>
-                        </a>
-                        <a class="grid-card" href="https://vk.com/unmoshe" target="_blank">
-                            <img src="https://www.google.com/s2/favicons?domain=vk.com&sz=128" alt="VKontakte" class="favicon">
-                            <span>VKontakte</span>
-                        </a>
-                        <a class="grid-card" href="https://boxd.it/kig67" target="_blank">
-                            <img src="https://www.google.com/s2/favicons?domain=boxd.it&sz=128" alt="Letterboxd" class="favicon">
-                            <span>Letterboxd</span>
-                        </a>
+                        <a class="grid-card" href="https://www.facebook.com/unmoshe/" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=facebook.com&sz=128" alt="" class="favicon" loading="lazy"><span>Facebook</span></a>
+                        <a class="grid-card" href="https://www.reddit.com/user/nonmoshe/" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=reddit.com&sz=128" alt="" class="favicon" loading="lazy"><span>Reddit</span></a>
+                        <a class="grid-card" href="https://t.me/umoshe" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=t.me&sz=128" alt="" class="favicon" loading="lazy"><span>Telegram</span></a>
+                        <a class="grid-card" href="https://www.twitch.tv/unmoshe" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=twitch.tv&sz=128" alt="" class="favicon" loading="lazy"><span>Twitch</span></a>
+                        <a class="grid-card" href="https://vk.com/unmoshe" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=vk.com&sz=128" alt="" class="favicon" loading="lazy"><span>VKontakte</span></a>
+                        <a class="grid-card" href="https://boxd.it/kig67" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=boxd.it&sz=128" alt="" class="favicon" loading="lazy"><span>Letterboxd</span></a>
                     </div>
                 </section>
 
-                <!-- #GAMES - Plataformas de jogos -->
-                <section id="plataformas" class="content-section">
+                <section class="content-section" id="plataformas">
                     <div class="section-header">
-                        <div class="title-wrap">
-                            <span class="section-number">03.</span>
-                            <h2 class="section-title">Games & Outros</h2>
-                            <span class="section-watermark">Games & Outros</span>
-                        </div>
+                        <span class="section-number">03 / Jogar, assistir, competir</span>
+                        <h2 class="section-title">Games & outros</h2>
                     </div>
-
                     <div class="grid-container">
-                        <a class="grid-card" href="https://steamcommunity.com/id/unmoshe" target="_blank">
-                            <img src="https://www.google.com/s2/favicons?domain=steamcommunity.com&sz=128" alt="Steam" class="favicon">
-                            <span>Steam</span>
-                        </a>
-                        <a class="grid-card" href="https://chess.com/member/umoshe" target="_blank">
-                            <img src="https://www.google.com/s2/favicons?domain=chess.com&sz=128" alt="Chess.com" class="favicon">
-                            <span>Chess.com</span>
-                        </a>
-                        <a class="grid-card" href="https://lichess.org/@/unm0she" target="_blank">
-                            <img src="https://www.google.com/s2/favicons?domain=lichess.org&sz=128" alt="Lichess" class="favicon">
-                            <span>Lichess</span>
-                        </a>
-                        <a class="grid-card" href="https://roblox.com/pt/users/10960589649/profile" target="_blank">
-                            <img src="https://www.google.com/s2/favicons?domain=roblox.com&sz=128" alt="Roblox" class="favicon">
-                            <span>Roblox</span>
-                        </a>
-                        <a class="grid-card" href="https://xbox.com/pt-BR/play/user/Moshe2695" target="_blank">
-                            <img src="https://www.google.com/s2/favicons?domain=xbox.com&sz=128" alt="Xbox" class="favicon">
-                            <span>Xbox</span>
-                        </a>
-                        <a class="grid-card" href="https://profile.playstation.com/unmoshe" target="_blank">
-                            <img src="https://www.google.com/s2/favicons?domain=playstation.com&sz=128" alt="PlayStation" class="favicon">
-                            <span>PlayStation</span>
-                        </a>
+                        <a class="grid-card" href="https://steamcommunity.com/id/unmoshe" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=steamcommunity.com&sz=128" alt="" class="favicon" loading="lazy"><span>Steam</span></a>
+                        <a class="grid-card" href="https://chess.com/member/umoshe" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=chess.com&sz=128" alt="" class="favicon" loading="lazy"><span>Chess.com</span></a>
+                        <a class="grid-card" href="https://lichess.org/@/unm0she" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=lichess.org&sz=128" alt="" class="favicon" loading="lazy"><span>Lichess</span></a>
+                        <a class="grid-card" href="https://roblox.com/pt/users/10960589649/profile" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=roblox.com&sz=128" alt="" class="favicon" loading="lazy"><span>Roblox</span></a>
+                        <a class="grid-card" href="https://xbox.com/pt-BR/play/user/Moshe2695" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=xbox.com&sz=128" alt="" class="favicon" loading="lazy"><span>Xbox</span></a>
+                        <a class="grid-card" href="https://profile.playstation.com/unmoshe" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=playstation.com&sz=128" alt="" class="favicon" loading="lazy"><span>PlayStation</span></a>
                     </div>
                 </section>
             </div>
-        </div>
+        </section>
 
-        <!-- ==================================================================
-             #SOBRE - Página de Apresentação
-             ================================================================== -->
-        <div id="sobre" class="secao-pagina">
+        <!-- SOBRE MIM -->
+        <section id="sobre" class="secao-pagina" aria-label="Sobre mim">
             <div class="container-inner">
+                <header class="page-top">
+                    <span class="section-number">Um pouco de contexto</span>
+                    <h2 class="section-title">Sobre mim</h2>
+                    <p class="section-description">Uma apresentação sem currículo em formato de card, sem frases motivacionais e sem fingir que tenho tudo sob controle.</p>
+                </header>
 
-                <div class="section-header" style="justify-content: center; text-align: center;">
-                    <div class="title-wrap">
-                        <span class="section-number">Sobre</span>
-                        <h2 class="section-title">O Polímata</h2>
-                        <span class="section-watermark" style="left: 50%; transform: translate(-50%, -50%);">UNMOSHE</span>
+                <div class="about-copy">
+                    <div class="about-paragraph">
+                        <i class="fa-solid fa-user-astronaut" aria-hidden="true"></i>
+                        <p>Sou o <strong>Moshé</strong>: autodidata, polímata e curioso em tempo integral. Aprendo por conta própria aquilo que desperta meu interesse e sigo acumulando assuntos como quem abre abas no navegador. Algumas viram projetos; outras ficam ali, me julgando em silêncio.</p>
+                    </div>
+                    <div class="about-paragraph">
+                        <i class="fa-solid fa-pen-ruler" aria-hidden="true"></i>
+                        <p>Gosto de criar, experimentar e resolver problemas visuais. O design gráfico é uma das formas que encontrei de transformar ideias em algo concreto. Minha estética tende ao minimalismo, ao contraste e, por motivos que não exigem defesa judicial, ao <strong>preto</strong>.</p>
+                    </div>
+                    <div class="about-paragraph">
+                        <i class="fa-solid fa-music" aria-hidden="true"></i>
+                        <p>Minha trilha sonora passa por <strong>rock, metal e post-punk dos anos 80</strong>. Também tenho um fraco por synthpop melancólico: quanto mais dramático o sintetizador, maior a chance de entrar na minha playlist. A década acabou; aparentemente, eu não recebi o comunicado.</p>
+                    </div>
+                    <div class="about-paragraph">
+                        <i class="fa-solid fa-film" aria-hidden="true"></i>
+                        <p>No cinema, <strong>O Lobo de Wall Street</strong> ocupa um lugar especial, e 007 continua sendo uma franquia querida. Entre as séries, entram Better Call Saul e The Walking Dead. Gosto de boas histórias, personagens questionáveis e decisões que claramente poderiam ter sido evitadas.</p>
+                    </div>
+                    <div class="about-paragraph">
+                        <i class="fa-solid fa-bicycle" aria-hidden="true"></i>
+                        <p>Pratico <strong>ciclismo</strong>, acompanho futebol e MMA e jogo xadrez quando quero exercitar o cérebro antes de ele começar a reclamar. No xadrez, pelo menos, existe a ilusão de que pensar alguns segundos a mais pode salvar a situação.</p>
+                    </div>
+                    <div class="about-paragraph">
+                        <i class="fa-solid fa-earth-americas" aria-hidden="true"></i>
+                        <p><strong>Rússia e Japão</strong> estão entre meus países favoritos, nessa ordem. Tenho interesse por suas culturas, história e particularidades. A curiosidade geográfica é grande; o orçamento para sair viajando pelo mundo ainda está em fase de desenvolvimento.</p>
+                    </div>
+                    <div class="about-paragraph">
+                        <i class="fa-solid fa-gamepad" aria-hidden="true"></i>
+                        <p>Nos games, meu repertório inclui GTA, Battlefield, Call of Duty e Counter-Strike. Também me interessam tecnologia, espionagem e tudo que tenha aquele clima de operação secreta. James Bond tem o Aston Martin; eu tenho uma lista de desejos.</p>
+                    </div>
+                    <div class="about-paragraph">
+                        <i class="fa-solid fa-scale-balanced" aria-hidden="true"></i>
+                        <p>Sou <strong>ateu</strong> e me identifico politicamente com o centro. Não tenho muita paciência para fanatismo religioso, culto a personalidade ou torcida organizada por político. Discordar faz parte; transformar opinião em religião costuma ser o começo do problema.</p>
+                    </div>
+                    <div class="about-paragraph">
+                        <i class="fa-solid fa-bolt" aria-hidden="true"></i>
+                        <p>Meu humor costuma ser sarcástico, minha curiosidade às vezes me coloca em assuntos aleatórios e meu passatempo digital inclui observar o caos da internet. Gosto de ironia, mas não prometo que toda piada venha com manual de instruções.</p>
                     </div>
                 </div>
-
-                <!-- #SOBRE-INTRO - Avatar + Tagline -->
-                <div class="about-intro-block">
-                    <div class="about-avatar">
-                        <i class="fas fa-user-secret"></i>
-                    </div>
-                    <p class="about-tagline">Autodidata · Ateu · Centrista · Xadrez & Ciclismo</p>
-                </div>
-
-                <!-- #SOBRE-LEAD - Texto de abertura -->
-                <div class="about-lead">
-                    <p>
-                        Se você veio procurar uma bio corporativa, aperte o X aí em cima e siga sua vida. Sou o Moshé: autodidata, polímata e com paciência de tamanho único. Aprendo sozinho o que me dá na telha e projeto tudo em preto porque <strong>preto é minha cor favorita</strong>, e gosto pessoal não se discute. Ciclismo é o esporte que pratico. Xadrez é o hobby que me mantém são. Ragebait na internet é o que me mantém entretido.
-                    </p>
-                </div>
-
-                <!-- #SOBRE-FACTS - Ficha Técnica -->
-                <div class="about-facts">
-                    <div class="fact-card">
-                        <i class="fas fa-user-secret"></i>
-                        <span class="fact-label">Nome</span>
-                        <span class="fact-value">Moshé</span>
-                    </div>
-                    <div class="fact-card">
-                        <i class="fas fa-cross"></i>
-                        <span class="fact-label">Fé</span>
-                        <span class="fact-value">Ateu</span>
-                    </div>
-                    <div class="fact-card">
-                        <i class="fas fa-balance-scale"></i>
-                        <span class="fact-label">Política</span>
-                        <span class="fact-value">Centro</span>
-                    </div>
-                    <div class="fact-card">
-                        <i class="fas fa-chess-knight"></i>
-                        <span class="fact-label">Hobby</span>
-                        <span class="fact-value">Xadrez</span>
-                    </div>
-                    <div class="fact-card">
-                        <i class="fas fa-bicycle"></i>
-                        <span class="fact-label">Esporte</span>
-                        <span class="fact-value">Ciclismo</span>
-                    </div>
-                    <div class="fact-card">
-                        <i class="fas fa-palette"></i>
-                        <span class="fact-label">Cor</span>
-                        <span class="fact-value">Preto</span>
-                    </div>
-                </div>
-
-                <!-- #SOBRE-INTERESSES - Grid de interesses -->
-                <h3 class="about-section-title">Interesses</h3>
-                <div class="interest-grid">
-                    <div class="interest-card">
-                        <i class="fas fa-music"></i>
-                        <h4>Música</h4>
-                        <p>Rock, metal e o melhor post-punk dos anos 80. Synthpop deprê é meu cardio emocional.</p>
-                    </div>
-                    <div class="interest-card">
-                        <i class="fas fa-film"></i>
-                        <h4>Cinema & Séries</h4>
-                        <p>O Lobo de Wall Street é o filme. 007 é a franquia. Better Call Saul e The Walking Dead fecham o pacote. Se discordar, problema seu.</p>
-                    </div>
-                    <div class="interest-card">
-                        <i class="fas fa-fist-raised"></i>
-                        <h4>Esportes</h4>
-                        <p>Pratico ciclismo. Assisto futebol e MMA. Ver nocaute também conta como cardio, só que emocional.</p>
-                    </div>
-                    <div class="interest-card">
-                        <i class="fas fa-globe"></i>
-                        <h4>Países Favoritos</h4>
-                        <p>Rússia e Japão, nessa ordem. A Rússia puxa a fila como principal influência. O Japão vem logo atrás, porque ninguém é de ferro.</p>
-                    </div>
-                    <div class="interest-card">
-                        <i class="fas fa-crown"></i>
-                        <h4>Ídolos</h4>
-                        <p>Vladimir Putin e Conor McGregor. Um comanda um país, o outro comanda um octógono. Cada um no seu quadrado. Não vou elaborar.</p>
-                    </div>
-                    <div class="interest-card">
-                        <i class="fas fa-gamepad"></i>
-                        <h4>Games</h4>
-                        <p>GTA, Battlefield, Call of Duty e Counter Strike. Estratégia, tiro e o melhor do entretenimento digital.</p>
-                    </div>
-                    <div class="interest-card">
-                        <i class="fas fa-crosshairs"></i>
-                        <h4>Interesses Gerais</h4>
-                        <p>Tecnologia, armas e espionagem. James Bond não sou eu, mas a vibe é parecida. Faltam só o Aston Martin e o sotaque.</p>
-                    </div>
-                </div>
-
-                <!-- #SOBRE-ISSUES - Traço tóxico e antipatias -->
-                <div class="about-issues">
-                    <h4>Problemas Conhecidos</h4>
-                    <p><strong>Traço tóxico:</strong> fazer ragebait na internet.</p>
-                    <p><strong>Antipatias:</strong> crente fanático e baba-ovos de político ou de ideologia.</p>
-                    <p><strong>Aviso:</strong> se você se encaixa nas categorias acima, o problema é seu. Se não, seja bem-vindo.</p>
-                </div>
-
-                <!-- #SOBRE-QUOTE - Citação em destaque -->
-                <div class="about-quote-box">
-                    <i class="fas fa-quote-left"></i>
-                    <p>"Minha verdadeira paixão está nos anos 80. Se tiver um sintetizador deprê, eu tô dando play. Se não tiver, também tô. Spotify não julga."</p>
-                </div>
-
-                <!-- #SOBRE-CLOSING - Fechamento -->
-                <div class="about-closing">
-                    <p><strong>Agora vem a parte que você provavelmente está esperando.</strong></p>
-                    <p>Idade? Suficiente para saber o que é um disquete e jovem o suficiente para não usar um. Cidade? A que tiver ciclovia e wifi decente. Comida favorita? A que estiver no prato quando eu terminar de escrever isso. O resto é lore paga e você não pagou por ela.</p>
-                </div>
-
+                <p class="about-signoff">Pronto. Agora você já sabe um pouco mais. O restante é conteúdo extra.</p>
             </div>
-        </div>
+        </section>
 
-        <!-- ==================================================================
-             #PROJETOS - Página de Projetos (Em Construção)
-             ================================================================== -->
-        <div id="projetos" class="secao-pagina">
+        <!-- EBOOKS -->
+        <section id="ebooks" class="secao-pagina" aria-label="Ebooks">
             <div class="container-inner">
+                <header class="page-top">
+                    <span class="section-number">Leituras digitais</span>
+                    <h2 class="section-title">Ebooks</h2>
+                    <p class="section-description">Uma pequena biblioteca em preparação. Os títulos e capas abaixo são espaços provisórios para substituir pelos materiais finais.</p>
+                </header>
 
-                <div class="section-header" style="justify-content: center; text-align: center;">
-                    <div class="title-wrap">
-                        <span class="section-number">Futuro</span>
-                        <h2 class="section-title">Projetos</h2>
-                        <span class="section-watermark" style="left: 50%; transform: translate(-50%, -50%);">EM OBRAS</span>
-                    </div>
+                <div class="ebooks-grid">
+                    <article class="ebook-item">
+                        <div class="ebook-cover cover-1" aria-label="Capa provisória do ebook A Geometria do Acaso">
+                            <span class="cover-meta">UNMOSHE / EDIÇÃO 01</span>
+                            <span class="cover-title">A Geometria<br>do Acaso</span>
+                            <span class="cover-bottom">CADERNO DE IDEIAS</span>
+                        </div>
+                        <h3 class="ebook-name">A Geometria do Acaso</h3>
+                        <!-- Troque o href pelo endereço real do ebook. -->
+                        <a class="ebook-action" href="#">Acessar</a>
+                    </article>
+
+                    <article class="ebook-item">
+                        <div class="ebook-cover cover-2" aria-label="Capa provisória do ebook Manual Para Dias Improváveis">
+                            <span class="cover-meta">UNMOSHE / EDIÇÃO 02</span>
+                            <span class="cover-title">Manual para<br>Dias Improváveis</span>
+                            <span class="cover-bottom">NOTAS SOBRE O COTIDIANO</span>
+                        </div>
+                        <h3 class="ebook-name">Manual Para Dias Improváveis</h3>
+                        <!-- Troque o href pelo endereço real do ebook. -->
+                        <a class="ebook-action" href="#">Acessar</a>
+                    </article>
+
+                    <article class="ebook-item">
+                        <div class="ebook-cover cover-3" aria-label="Capa provisória do ebook Atlas das Pequenas Revoluções">
+                            <span class="cover-meta">UNMOSHE / EDIÇÃO 03</span>
+                            <span class="cover-title">Atlas das<br>Pequenas<br>Revoluções</span>
+                            <span class="cover-bottom">VOLUME DE ENSAIOS</span>
+                        </div>
+                        <h3 class="ebook-name">Atlas das Pequenas Revoluções</h3>
+                        <!-- Troque o href pelo endereço real do ebook. -->
+                        <a class="ebook-action" href="#">Acessar</a>
+                    </article>
+
+                    <article class="ebook-item">
+                        <div class="ebook-cover cover-4" aria-label="Capa provisória do ebook A Teoria do Quase Nada">
+                            <span class="cover-meta">UNMOSHE / EDIÇÃO 04</span>
+                            <span class="cover-title">A Teoria do<br>Quase Nada</span>
+                            <span class="cover-bottom">ESTUDOS INÚTEIS, TALVEZ</span>
+                        </div>
+                        <h3 class="ebook-name">A Teoria do Quase Nada</h3>
+                        <!-- Troque o href pelo endereço real de compra. -->
+                        <a class="ebook-action" href="#">Comprar</a>
+                    </article>
+
+                    <article class="ebook-item">
+                        <div class="ebook-cover cover-5" aria-label="Capa provisória do ebook Cartografia do Inesperado">
+                            <span class="cover-meta">UNMOSHE / EDIÇÃO 05</span>
+                            <span class="cover-title">Cartografia do<br>Inesperado</span>
+                            <span class="cover-bottom">MAPAS PARA NINGUÉM</span>
+                        </div>
+                        <h3 class="ebook-name">Cartografia do Inesperado</h3>
+                        <!-- Troque o href pelo endereço real de compra. -->
+                        <a class="ebook-action" href="#">Comprar</a>
+                    </article>
+
+                    <article class="ebook-item">
+                        <div class="ebook-cover cover-6" aria-label="Capa provisória do ebook O Intervalo Entre as Coisas">
+                            <span class="cover-meta">UNMOSHE / EDIÇÃO 06</span>
+                            <span class="cover-title">O Intervalo<br>Entre as Coisas</span>
+                            <span class="cover-bottom">FRAGMENTOS E OUTRAS TEORIAS</span>
+                        </div>
+                        <h3 class="ebook-name">O Intervalo Entre as Coisas</h3>
+                        <!-- Troque o href pelo endereço real de compra. -->
+                        <a class="ebook-action" href="#">Comprar</a>
+                    </article>
                 </div>
 
-                <div class="construction-wrapper">
+                <p class="ebooks-note">As capas são composições temporárias feitas em CSS. Para usar capas definitivas, substitua cada bloco <strong>.ebook-cover</strong> por uma imagem com proporção 4:5 e mantenha a classe do item.</p>
+            </div>
+        </section>
 
-                    <!-- #PROJETOS-BADGE - Aviso de status -->
-                    <span class="construction-badge"><i class="fas fa-hammer"></i> Em Construção</span>
+        <!-- PROJETOS -->
+        <section id="projetos" class="secao-pagina" aria-label="Projetos">
+            <div class="container-inner">
+                <header class="page-top">
+                    <span class="section-number">Em desenvolvimento</span>
+                    <h2 class="section-title">Projetos</h2>
+                    <p class="section-description">Um espaço reservado para experimentos, ferramentas e ideias que ainda estão saindo do papel.</p>
+                </header>
 
-                    <!-- #PROJETOS-LEAD - Texto de abertura -->
-                    <p class="construction-lead">
-                        Este canto do site existe para abrigar <strong>aplicativos, jogos, sites úteis e ebooks</strong>. Alguns já estão sendo montados nos bastidores. Outros estão esperando o momento exato em que a coragem bater na porta. Até lá, o espaço fica decorado com boas intenções e um ícone de martelo.
-                    </p>
-
-                    <!-- #PROJETOS-GRID - Cards de categorias futuras -->
-                    <div class="construction-grid">
-
-                        <div class="construction-card">
-                            <i class="fas fa-mobile-alt"></i>
-                            <h4>Aplicativos</h4>
-                            <p>Ideias anotadas, café comprado, código pela metade. Falta só o resto.</p>
-                            <span class="construction-status">Forno aceso</span>
+                <div class="project-list">
+                    <div class="project-row">
+                        <i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i>
+                        <div>
+                            <h3>Aplicativos</h3>
+                            <p>Pequenas ferramentas para resolver problemas reais ou, no mínimo, problemas que eu mesmo inventei.</p>
+                            <span class="project-status">Em planejamento</span>
                         </div>
-
-                        <div class="construction-card">
-                            <i class="fas fa-gamepad"></i>
-                            <h4>Jogos</h4>
-                            <p>Conceito pronto. A jogabilidade é surpresa até pra mim.</p>
-                            <span class="construction-status">Rascunhado</span>
-                        </div>
-
-                        <div class="construction-card">
-                            <i class="fas fa-globe"></i>
-                            <h4>Sites Úteis</h4>
-                            <p>Aquele site que você não sabia que precisava. E talvez continue não sabendo.</p>
-                            <span class="construction-status">No papel</span>
-                        </div>
-
-                        <div class="construction-card">
-                            <i class="fas fa-book"></i>
-                            <h4>Ebooks</h4>
-                            <p>Rascunhos na gaveta, capricho em construção. Paciência é grátis e você tem de sobra.</p>
-                            <span class="construction-status">A caminho</span>
-                        </div>
-
                     </div>
-
-                    <!-- #PROJETOS-FOOTER - Mensagem final -->
-                    <p class="construction-footer">
-                        Enquanto isso, o Portfólio na página inicial já mostra o que está pronto. Sem pressa. O autor trabalha melhor sob tédio controlado.
-                    </p>
-
+                    <div class="project-row">
+                        <i class="fa-solid fa-gamepad" aria-hidden="true"></i>
+                        <div>
+                            <h3>Jogos</h3>
+                            <p>Experimentos interativos, protótipos e ideias que talvez um dia virem algo jogável.</p>
+                            <span class="project-status">Em desenvolvimento</span>
+                        </div>
+                    </div>
+                    <div class="project-row">
+                        <i class="fa-solid fa-globe" aria-hidden="true"></i>
+                        <div>
+                            <h3>Sites úteis</h3>
+                            <p>Projetos para a web, ferramentas simples e recursos que merecem existir fora de uma lista de favoritos.</p>
+                            <span class="project-status">Na bancada</span>
+                        </div>
+                    </div>
                 </div>
             </div>
-        </div>
-
+        </section>
     </main>
 
-    <!-- ======================================================================
-         #FOOTER - Rodapé
-         ====================================================================== -->
     <footer class="site-footer">
-        <span class="copyright">© 2026 unmoshe | Todos os direitos reservados</span>
+        <span class="copyright">© 2026 unmoshe · Todos os direitos reservados</span>
     </footer>
 
-    <!-- ======================================================================
-         #SCRIPTS - Particles.js
-         ====================================================================== -->
-    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <button class="back-to-top" id="backToTop" type="button" aria-label="Voltar ao topo" title="Voltar ao topo">
+        <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+    </button>
+
     <script>
-        particlesJS("particles-js", {
-            "particles": {
-                "number": { "value": 45, "density": { "enable": true, "value_area": 800 } },
-                "color": { "value": "#ffffff" },
-                "shape": { "type": "circle" },
-                "opacity": { "value": 0.15, "random": true },
-                "size": { "value": 2, "random": true },
-                "line_linked": { "enable": true, "distance": 150, "color": "#ffffff", "opacity": 0.1, "width": 1 },
-                "move": { "enable": true, "speed": 1.5, "direction": "none", "random": true, "out_mode": "out" }
-            },
-            "interactivity": {
-                "detect_on": "window",
-                "events": {
-                    "onhover": { "enable": true, "mode": "grab" },
-                    "onclick": { "enable": true, "mode": "push" },
-                    "resize": true
-                },
-                "modes": {
-                    "grab": { "distance": 140, "line_linked": { "opacity": 0.5 } },
-                    "push": { "particles_nb": 3 }
+        (() => {
+            const pages = [...document.querySelectorAll('.secao-pagina')];
+            const pageLinks = [...document.querySelectorAll('[data-page-link]')];
+            const backToTop = document.getElementById('backToTop');
+
+            // Os links de ebook ficam inativos enquanto o href for apenas um placeholder.
+            document.querySelectorAll('.ebook-action').forEach((link) => {
+                link.addEventListener('click', (event) => {
+                    if (link.getAttribute('href') === '#') event.preventDefault();
+                });
+            });
+
+            function mudarPagina(pageId, clickedLink = null, updateHistory = true) {
+                const targetPage = document.getElementById(pageId);
+                if (!targetPage || !targetPage.classList.contains('secao-pagina')) return;
+
+                pages.forEach((page) => {
+                    const isActive = page === targetPage;
+                    page.classList.toggle('secao-ativa', isActive);
+                    page.setAttribute('aria-hidden', String(!isActive));
+                });
+
+                pageLinks.forEach((link) => {
+                    const isActive = link.dataset.pageLink === pageId;
+                    link.classList.toggle('active', isActive);
+                    if (isActive) {
+                        link.setAttribute('aria-current', 'page');
+                    } else {
+                        link.removeAttribute('aria-current');
+                    }
+                });
+
+                if (updateHistory && window.location.hash !== `#${pageId}`) {
+                    window.history.pushState({ page: pageId }, '', `#${pageId}`);
                 }
-            },
-            "retina_detect": true
-        });
-    </script>
 
-    <!-- ======================================================================
-         #SCRIPTS - Proteção contra cópia e SPA
-         ====================================================================== -->
-    <script>
-        document.addEventListener('contextmenu', event => event.preventDefault());
-        document.addEventListener('copy', event => event.preventDefault());
-        document.addEventListener('dragstart', event => event.preventDefault());
-
-        document.addEventListener('keydown', event => {
-            const ctrlOuCmd = event.ctrlKey || event.metaKey;
-            const teclasProibidas = ['c', 'C', 'a', 'A', 'u', 'U', 's', 'S'];
-            if (ctrlOuCmd && teclasProibidas.includes(event.key)) {
-                event.preventDefault();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                backToTop.classList.remove('is-visible');
             }
-            if (event.key === 'F12') {
-                event.preventDefault();
-            }
-        });
 
-        function mudarPagina(event, idPagina, elementoClicado) {
-            event.preventDefault();
-
-            let secoes = document.querySelectorAll('.secao-pagina');
-            secoes.forEach(secao => {
-                secao.classList.remove('secao-ativa');
+            pageLinks.forEach((link) => {
+                link.addEventListener('click', (event) => {
+                    event.preventDefault();
+                    mudarPagina(link.dataset.pageLink, link);
+                });
             });
 
-            document.getElementById(idPagina).classList.add('secao-ativa');
-
-            let links = document.querySelectorAll('.nav-btn');
-            links.forEach(link => {
-                link.classList.remove('active');
-            });
-
-            if(elementoClicado) {
-                elementoClicado.classList.add('active');
+            const initialPage = window.location.hash.replace('#', '');
+            if (initialPage && document.getElementById(initialPage)?.classList.contains('secao-pagina')) {
+                mudarPagina(initialPage, null, false);
+            } else {
+                pages.forEach((page) => {
+                    const isActive = page.id === 'inicio';
+                    page.classList.toggle('secao-ativa', isActive);
+                    page.setAttribute('aria-hidden', String(!isActive));
+                });
             }
 
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-    </script>
+            window.addEventListener('popstate', () => {
+                const pageFromHistory = window.location.hash.replace('#', '') || 'inicio';
+                mudarPagina(pageFromHistory, null, false);
+            });
 
+            function updateBackToTop() {
+                backToTop.classList.toggle('is-visible', window.scrollY > 420);
+            }
+
+            window.addEventListener('scroll', updateBackToTop, { passive: true });
+            updateBackToTop();
+
+            backToTop.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        })();
+    </script>
 </body>
 </html>
